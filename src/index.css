@@ -1,0 +1,14 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html{scroll-behavior:smooth;background:#0E0F12}
+body{@apply bg-ink text-mute font-sans antialiased;margin:0}
+::selection{background:rgba(232,141,79,.35);color:#fff}
+:focus-visible{outline:2px solid #E88D4F;outline-offset:3px}
+/* Mouse-tracking spotlight: --x/--y are set from JS on mousemove */
+.spot{position:relative;background:#17191E;border:1px solid rgba(255,255,255,.07);border-radius:14px}
+.spot::before,.spot::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s}
+.spot::before{background:radial-gradient(340px circle at var(--x,50%) var(--y,50%),rgba(232,141,79,.15),transparent 65%)}
+.spot::after{padding:1px;background:radial-gradient(220px circle at var(--x,50%) var(--y,50%),#E88D4F,transparent 70%);
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.spot:hover::before,.spot:hover::after{opacity:1}
+.blueprint{background-image:linear-gradient(rgba(232,141,79,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(232,141,79,.08) 1px,transparent 1px);background-size:24px 24px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
